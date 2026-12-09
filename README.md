@@ -116,6 +116,9 @@ proofread those against the images.
 `assemble.js` merges the transcriptions with the answers and distributions
 from stage 1 into a single `poll_question_bank.md`.
 
+To check one image on its own, `node run.js ../iclicker_export/images/Class3_Q1.jpg`
+prints its text with confidence and timing.
+
 ## Cost notes
 
 - Stage 1: plain HTTPS calls, zero cost.
