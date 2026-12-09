@@ -1,0 +1,18 @@
+# exported data and OCR output stay local
+iclicker_export/
+ocr_text/
+*.json
+!ocr/package.json
+!ocr/package-lock.json
+images/
+*.jpg
+*.jpeg
+*.png
+batch_report.json
+
+# node
+node_modules/
+
+# editor and OS noise
+.DS_Store
+Thumbs.db

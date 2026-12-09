@@ -1,0 +1,13 @@
+{
+  "name": "iclicker-poll-ocr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local OCR stage for exported iClicker poll images",
+  "scripts": {
+    "batch": "node batch.js",
+    "assemble": "node assemble.js"
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.0"
+  }
+}
