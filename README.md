@@ -19,6 +19,26 @@ Running the two stages on one course produces:
 | `ocr_text/ClassN_Qk.txt` | plain-text transcription of each image (stage 2) |
 | `poll_question_bank.md` | one readable question bank: text + correct answer + distribution |
 
+Each entry in the question bank looks like this (illustrative content):
+
+```markdown
+---
+
+## Class 5 Q2 (2026-02-11)
+
+**Correct answer: B**
+
+**Distribution**: A=12  B=41  C=9  D=3
+
+```
+Question: a regression model has R^2 = 0.12 on the training set
+Which statement best describes the model?
+a. it underfits
+b. it overfits
+...
+```
+```
+
 ## How it works
 
 The iClicker student web app already renders your class history, so the data

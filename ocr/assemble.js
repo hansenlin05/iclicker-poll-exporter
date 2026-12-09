@@ -11,10 +11,10 @@ const ROOT = process.argv[2];
 if (!ROOT) { console.error('usage: node assemble.js <exportDir> [ocrTextDir]'); process.exit(1); }
 const TXT = process.argv[3] || path.join(path.dirname(ROOT), 'ocr_text');
 
-// Common Tesseract mojibake on slide screenshots, mapped back to real text.
-const FIX = {
-  '鈥檚': "'s", '鈥檛': "'t", '鈥檙': "'re", '鈥檝': "'ve", '鈥檓': "'m",
-  '鈥渂ias?鈥?': '"bias^2"', '鈥?': "' ", '鈥"': '-'
+// Typographic punctuation Tesseract emits, normalised to plain ASCII.
+const PUNCT = {
+  '\u2018': "'", '\u2019': "'", '\u201C': '"', '\u201D': '"',
+  '\u2013': '-', '\u2014': '-', '\u2026': '...'
 };
 
 function clean(text) {
@@ -23,9 +23,9 @@ function clean(text) {
   const out = [];
   for (let ln of lines) {
     if (chromeRe.test(ln)) continue;
-    for (const [bad, good] of Object.entries(FIX)) ln = ln.split(bad).join(good);
-    // Keep ASCII, drop stray non-English glyphs left from the browser frame.
-    ln = ln.replace(/[^\x00-\x7F]/g, c => ({ '\u2014': '-', '\u2013': '-' }[c] || ' '));
+    for (const [bad, good] of Object.entries(PUNCT)) ln = ln.split(bad).join(good);
+    // Keep ASCII; drop stray glyphs left from the browser frame.
+    ln = ln.replace(/[^\x00-\x7F]/g, ' ');
     ln = ln.replace(/\s{3,}/g, '  ').trimEnd();
     if (ln.trim()) out.push(ln);
   }
